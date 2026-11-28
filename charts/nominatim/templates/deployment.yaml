@@ -42,9 +42,6 @@ spec:
         checksum/nginx-configmap: {{ (include (print $.Template.BasePath "/nginx-configmap.yaml") . | fromYaml).data | toYaml | sha256sum }}
         checksum/ui-configmap: {{ (include (print $.Template.BasePath "/ui-configmap.yaml") . | fromYaml).data | toYaml | sha256sum }}
       {{- end }}
-      {{- if .Values.initJob.importFilterLua.enabled }}
-        checksum/importfilter-configmap: {{ (include (print $.Template.BasePath "/importfilter-configmap.yaml") . | fromYaml).data | toYaml | sha256sum }}
-      {{- end }}
 
     spec:
       {{- include "nominatim.imagePullSecrets" . | nindent 6 }}
