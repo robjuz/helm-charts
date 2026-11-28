@@ -150,10 +150,10 @@ updateStrategy:
 ## ref: https://kubernetes.io/docs/tasks/administer-cluster/configure-multiple-schedulers/
 ##
 schedulerName: ""
-## @param terminationGracePeriodSeconds In seconds, time given to the Nominatim pod to terminate gracefully
+## @param terminationGracePeriodSeconds In seconds, time given to the Nominatim pod to terminate gracefully (covers the preStop sleep plus gunicorn's 30s graceful timeout)
 ## ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods
 ##
-terminationGracePeriodSeconds: ""
+terminationGracePeriodSeconds: 40
 ## @param topologySpreadConstraints Topology Spread Constraints for pod assignment spread across your cluster among failure-domains. Evaluated as a template
 ## Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-topology-spread-constraints/#spread-constraints-for-pods
 ##
@@ -396,8 +396,13 @@ customReadinessProbe: {}
 ##
 customStartupProbe: {}
 ## @param lifecycleHooks for the Nominatim container(s) to automate configuration before or after startup
+## The default preStop sleep keeps the pod serving until it has been removed from the Service endpoints;
+## gunicorn stops accepting new connections as soon as it gets SIGTERM.
 ##
-lifecycleHooks: {}
+lifecycleHooks:
+  preStop:
+    exec:
+      command: ["sleep", "5"]
 
 ## @section Traffic Exposure Parameters
 ##
@@ -1022,6 +1027,12 @@ nominatimUi:
   nginx:
     image: nginx:1.31.10-alpine
     imagePullPolicy: IfNotPresent
+    # nginx receives the Service traffic and proxies it to Nominatim, so it also waits until the pod has been removed
+    # from the Service endpoints before it gets SIGTERM.
+    lifecycleHooks:
+      preStop:
+        exec:
+          command: ["sleep", "5"]
 
   # nginxConfiguration configures the nginx webserver that serves the UI.
   nginxConfiguration: |-

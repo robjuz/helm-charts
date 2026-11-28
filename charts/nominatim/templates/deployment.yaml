@@ -147,6 +147,9 @@ spec:
         - name: nominatim-ui
           image: {{ .Values.nominatimUi.nginx.image }}
           imagePullPolicy: {{ .Values.nominatimUi.nginx.imagePullPolicy }}
+          {{- with .Values.nominatimUi.nginx.lifecycleHooks }}
+          lifecycle: {{- include "common.tplvalues.render" (dict "value" . "context" $) | nindent 12 }}
+          {{- end }}
           workingDir: /nominatim
           volumeMounts:
             - mountPath: /etc/nginx/conf.d
