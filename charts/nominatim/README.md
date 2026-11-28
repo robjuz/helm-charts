@@ -319,7 +319,7 @@ Note: The command above may differ a little depending the k8s cluster version yo
 | `replicaCount`                                      | Number of Nominatim replicas to deploy                                                                                                                                                                            | `1`              |
 | `updateStrategy.type`                               | Nominatim deployment strategy type                                                                                                                                                                                | `RollingUpdate`  |
 | `schedulerName`                                     | Alternate scheduler                                                                                                                                                                                               | `""`             |
-| `terminationGracePeriodSeconds`                     | In seconds, time given to the Nominatim pod to terminate gracefully                                                                                                                                               | `""`             |
+| `terminationGracePeriodSeconds`                     | In seconds, time given to the Nominatim pod to terminate gracefully                                                                                                                                               | `40`             |
 | `topologySpreadConstraints`                         | Topology Spread Constraints for pod assignment spread across your cluster among failure-domains. Evaluated as a template                                                                                          | `[]`             |
 | `priorityClassName`                                 | Name of the existing priority class to be used by Nominatim pods, priority class needs to be created beforehand                                                                                                   | `""`             |
 | `hostAliases`                                       | Nominatim pod host aliases                                                                                                                                                                                        | `[]`             |
@@ -369,7 +369,7 @@ Note: The command above may differ a little depending the k8s cluster version yo
 | `customLivenessProbe`                               | Custom livenessProbe that overrides the default one                                                                                                                                                               | `{}`             |
 | `customReadinessProbe`                              | Custom readinessProbe that overrides the default one                                                                                                                                                              | `{}`             |
 | `customStartupProbe`                                | Custom startupProbe that overrides the default one                                                                                                                                                                | `{}`             |
-| `lifecycleHooks`                                    | for the Nominatim container(s) to automate configuration before or after startup                                                                                                                                  | `{}`             |
+| `lifecycleHooks`                                    | for the Nominatim container(s) to automate configuration before or after startup                                                                                                                                  | preStop `sleep 5` |
 
 ### Traffic Exposure Parameters
 
@@ -502,6 +502,7 @@ Note: The command above may differ a little depending the k8s cluster version yo
 | `nominatimUi.version`             | Version of Nominatim UI to install. (See their [GitHub project](https://github.com/osm-search/nominatim-ui/) for referenc                       | `3.2.1`         |
 | `nominatimUi.apacheConfiguration` | Apache Webserver configuration. You have to restart the appserver when you make changes while nominatim is running.                             | see values.yaml |
 | `nominatimUi.configuration`       | Additional Nominatim configuration.                                                                                                             | see values.yaml |
+| `nominatimUi.nginx.lifecycleHooks` | Lifecycle hooks for the nginx container that serves the UI and proxies to Nominatim | preStop `sleep 5` |
 
 ## Configuration and installation details
 
@@ -626,6 +627,20 @@ The chart also facilitates the creation of TLS secrets for use with the Ingress 
 certificate management.
 
 ## Upgrading
+
+### To 6.7.0
+
+The Nominatim pod template no longer carries the `helm.sh/chart` and `app.kubernetes.io/version` labels, and the
+ConfigMap checksum annotations only hash the ConfigMap data. A chart release that changes neither the configuration nor
+the image no longer restarts the Nominatim pods. Both labels remain on the Deployment and the other resources. The
+pods are recreated once on upgrade to 6.7.0.
+
+The ingress NetworkPolicy now selects the pods by `app.kubernetes.io/name` and `app.kubernetes.io/instance`. If you
+select or group the pods by the removed labels, use `podLabels` to add what you need.
+
+The Nominatim and nginx containers now sleep for 5 seconds in a `preStop` hook before they get SIGTERM, so they keep
+serving until the pod has been removed from the Service endpoints, and `terminationGracePeriodSeconds` defaults to 40.
+Set `lifecycleHooks` or `nominatimUi.nginx.lifecycleHooks` to `{}` to remove the hooks.
 
 ### To 6.2.0
 

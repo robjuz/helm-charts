@@ -107,7 +107,7 @@ pgsql:dbname={{ include "nominatim.databaseName" . }};host={{ include "nominatim
 Create user agent string for curl
 */}}
 {{- define "chart.userAgent" -}}
-{{- printf "%s/%s:%s" .Chart.Annotations.Repository .Chart.Name .Chart.Version }}
+{{- printf "%s/%s:%s" .Chart.Annotations.repository .Chart.Name .Chart.Version }}
 {{- end }}
 
 {{/*
