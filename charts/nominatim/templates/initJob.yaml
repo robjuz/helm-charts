@@ -54,11 +54,11 @@ spec:
               CONNECTION_STRING="${NOMINATIM_DATABASE_URL#pgsql:}"
               
               # Extract parameters
-              DB_NAME=$(echo "$CONNECTION_STRING" | grep -o 'dbname=[^;]*' | cut -d= -f2)
-              DB_HOST=$(echo "$CONNECTION_STRING" | grep -o 'host=[^;]*' | cut -d= -f2)
-              DB_PORT=$(echo "$CONNECTION_STRING" | grep -o 'port=[^;]*' | cut -d= -f2)
-              DB_USER=$(echo "$CONNECTION_STRING" | grep -o 'user=[^;]*' | cut -d= -f2)
-              DB_PASSWORD=$(echo "$CONNECTION_STRING" | grep -o 'password=[^;]*' | cut -d= -f2)
+              DB_NAME=$(echo "$CONNECTION_STRING" | grep -o 'dbname=[^;]*' | cut -d= -f2-)
+              DB_HOST=$(echo "$CONNECTION_STRING" | grep -o 'host=[^;]*' | cut -d= -f2-)
+              DB_PORT=$(echo "$CONNECTION_STRING" | grep -o 'port=[^;]*' | cut -d= -f2-)
+              DB_USER=$(echo "$CONNECTION_STRING" | grep -o 'user=[^;]*' | cut -d= -f2-)
+              DB_PASSWORD=$(echo "$CONNECTION_STRING" | grep -o 'password=[^;]*' | cut -d= -f2-)
               
               # Export as PostgreSQL environment variables
               export PGDATABASE="$DB_NAME"
