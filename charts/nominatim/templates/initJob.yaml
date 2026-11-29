@@ -241,7 +241,7 @@ spec:
               fi;
 
               {{- if .Values.initJob.warm.enabled }}
-              echo "Import job done. Warming up database indices."
+              echo "Import job done. Warming up database caches."
 
               # `nominatim admin --warm` requires explicit timeout overrides since
               # Nominatim 5.2.0 (asyncio TimeoutError on Planet imports). Mirrors

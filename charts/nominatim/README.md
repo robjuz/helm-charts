@@ -198,6 +198,9 @@ Note: The command above may differ a little depending the k8s cluster version yo
 | `initJob.importStyle`       | Nominatim import style                                                     | `full`                                                                |
 | `initJob.customStyleUrl`    | Custom import style file URL                                               | `nil`                                                                 |
 | `initJob.threads`           | The number of thread used by the import                                    | `16`                                                                  |
+| `initJob.warm.enabled`      | Warm the database caches with `nominatim admin --warm` after the import    | `true`                                                                |
+| `initJob.warm.queryTimeout` | `NOMINATIM_QUERY_TIMEOUT` (seconds) for the warm step only                 | `600`                                                                 |
+| `initJob.warm.requestTimeout` | `NOMINATIM_REQUEST_TIMEOUT` (seconds) for the warm step only             | `3600`                                                                |
 | `initJob.dbWaitTimeout`     | The number of seconds to wait for the DB to be ready to accept connections | `300`                                                                 |
 | `initJob.extraEnvVars`      | Array with extra environment variables to add to the container             | `[]`                                                                  |
 | `initJob.extraVolumeMounts` | Optionally specify extra list of additional volumeMounts for container(s)  | `[]`                                                                  |
