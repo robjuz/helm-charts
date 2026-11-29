@@ -100,11 +100,11 @@ spec:
             - |
               CONNECTION_STRING="${NOMINATIM_DATABASE_DSN#pgsql:}"
 
-              export PGDATABASE=$(echo "$CONNECTION_STRING" | grep -o 'dbname=[^;]*' | cut -d= -f2)
-              export PGHOST=$(echo "$CONNECTION_STRING" | grep -o 'host=[^;]*' | cut -d= -f2)
-              export PGPORT=$(echo "$CONNECTION_STRING" | grep -o 'port=[^;]*' | cut -d= -f2)
-              export PGUSER=$(echo "$CONNECTION_STRING" | grep -o 'user=[^;]*' | cut -d= -f2)
-              export PGPASSWORD=$(echo "$CONNECTION_STRING" | grep -o 'password=[^;]*' | cut -d= -f2)
+              export PGDATABASE=$(echo "$CONNECTION_STRING" | grep -o 'dbname=[^;]*' | cut -d= -f2-)
+              export PGHOST=$(echo "$CONNECTION_STRING" | grep -o 'host=[^;]*' | cut -d= -f2-)
+              export PGPORT=$(echo "$CONNECTION_STRING" | grep -o 'port=[^;]*' | cut -d= -f2-)
+              export PGUSER=$(echo "$CONNECTION_STRING" | grep -o 'user=[^;]*' | cut -d= -f2-)
+              export PGPASSWORD=$(echo "$CONNECTION_STRING" | grep -o 'password=[^;]*' | cut -d= -f2-)
 
               echo "Waiting for PostgreSQL at ${PGHOST}:${PGPORT}..."
               start_time=$(date +%s)
