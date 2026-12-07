@@ -54,11 +54,11 @@ spec:
               CONNECTION_STRING="${NOMINATIM_DATABASE_URL#pgsql:}"
               
               # Extract parameters
-              DB_NAME=$(echo "$CONNECTION_STRING" | grep -o 'dbname=[^;]*' | cut -d= -f2)
-              DB_HOST=$(echo "$CONNECTION_STRING" | grep -o 'host=[^;]*' | cut -d= -f2)
-              DB_PORT=$(echo "$CONNECTION_STRING" | grep -o 'port=[^;]*' | cut -d= -f2)
-              DB_USER=$(echo "$CONNECTION_STRING" | grep -o 'user=[^;]*' | cut -d= -f2)
-              DB_PASSWORD=$(echo "$CONNECTION_STRING" | grep -o 'password=[^;]*' | cut -d= -f2)
+              DB_NAME=$(echo "$CONNECTION_STRING" | grep -o 'dbname=[^;]*' | cut -d= -f2-)
+              DB_HOST=$(echo "$CONNECTION_STRING" | grep -o 'host=[^;]*' | cut -d= -f2-)
+              DB_PORT=$(echo "$CONNECTION_STRING" | grep -o 'port=[^;]*' | cut -d= -f2-)
+              DB_USER=$(echo "$CONNECTION_STRING" | grep -o 'user=[^;]*' | cut -d= -f2-)
+              DB_PASSWORD=$(echo "$CONNECTION_STRING" | grep -o 'password=[^;]*' | cut -d= -f2-)
               
               # Export as PostgreSQL environment variables
               export PGDATABASE="$DB_NAME"
@@ -240,11 +240,23 @@ spec:
                 fi
               fi;
 
-              echo "Import job done. Warming up database indices."
+              {{- if .Values.initJob.warm.enabled }}
+              echo "Import job done. Warming up database caches."
 
-              nominatim admin --warm
+              # `nominatim admin --warm` requires explicit timeout overrides since
+              # Nominatim 5.2.0 (asyncio TimeoutError on Planet imports). Mirrors
+              # the official mediagis/nominatim-docker init.sh wrapper. The `|| echo`
+              # is defensive: warming is best-effort, no need to fail a multi-day
+              # import over a non-blocking cache preload.
+              # See: https://github.com/robjuz/helm-charts/issues/199
+              NOMINATIM_QUERY_TIMEOUT={{ .Values.initJob.warm.queryTimeout }} \
+              NOMINATIM_REQUEST_TIMEOUT={{ .Values.initJob.warm.requestTimeout }} \
+                nominatim admin --warm || echo "WARN: warm exited non-zero, continuing"
 
               echo "Warming finished."
+              {{- else }}
+              echo "Skipping warm step (initJob.warm.enabled=false). Database will warm naturally on first queries."
+              {{- end }}
               date "+%Y-%m-%d %H:%M:%S"
               # show import duration in days, hours and minutes
               duration=$SECONDS
