@@ -2326,6 +2326,27 @@ entries:
       repository: robjuz/helm-charts
     apiVersion: v2
     appVersion: 5.3.3
+    created: "2026-12-09T20:47:04.70016153Z"
+    dependencies:
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      version: 2.21.0
+    - condition: postgresql.enabled
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 15.5.38
+    description: A Helm chart for Kubernetes
+    digest: a9b1b177f366a019d24e92fb2e672a4b4751a7b154fe58e2e9119fa1d1b1fd0a
+    name: nominatim
+    type: application
+    urls:
+    - https://github.com/robjuz/helm-charts/releases/download/nominatim-6.8.1/nominatim-6.8.1.tgz
+    version: 6.8.1
+  - annotations:
+      dockerImage: mediagis/nominatim
+      repository: robjuz/helm-charts
+    apiVersion: v2
+    appVersion: 5.3.3
     created: "2026-12-07T05:27:35.088504146Z"
     dependencies:
     - name: common
@@ -4437,4 +4458,4 @@ entries:
     urls:
     - https://github.com/robjuz/helm-charts/releases/download/unpubd-1.0.0/unpubd-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-07T05:27:35.088870296Z"
+generated: "2026-12-09T20:47:04.700472888Z"
