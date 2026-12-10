@@ -1047,7 +1047,7 @@ nominatimUi:
     download:
       image: curlimages/curl:8.24.0
   nginx:
-    image: nginx:1.31.10-alpine
+    image: nginx:1.31.11-alpine
     imagePullPolicy: IfNotPresent
     # nginx receives the Service traffic and proxies it to Nominatim, so it also waits until the pod has been removed
     # from the Service endpoints before it gets SIGTERM.
