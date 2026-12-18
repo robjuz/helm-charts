@@ -2,8 +2,8 @@ apiVersion: v2
 name: kimai2
 description: A Helm chart for Kubernetes
 type: application
-version: 5.0.24
-appVersion: "2.75.0"
+version: 5.0.25
+appVersion: "2.76.0"
 annotations:
   dockerImage: "kimai/kimai2"
 
