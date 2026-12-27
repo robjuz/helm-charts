@@ -232,6 +232,28 @@ entries:
   - annotations:
       dockerImage: kimai/kimai2
     apiVersion: v2
+    appVersion: 2.78.0
+    created: "2026-12-27T22:23:13.766990739Z"
+    dependencies:
+    - condition: mariadb.enabled
+      name: mariadb
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 11.5.7
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      tags:
+      - bitnami-common
+      version: 2.21.0
+    description: A Helm chart for Kubernetes
+    digest: c89592ffdb1ffa437be69f33b1b018e80d67830c3b6342818ceb7e14a38ceab4
+    name: kimai2
+    type: application
+    urls:
+    - https://github.com/robjuz/helm-charts/releases/download/kimai2-5.0.27/kimai2-5.0.27.tgz
+    version: 5.0.27
+  - annotations:
+      dockerImage: kimai/kimai2
+    apiVersion: v2
     appVersion: 2.77.0
     created: "2026-12-21T06:09:28.115848826Z"
     dependencies:
@@ -4545,4 +4567,4 @@ entries:
     urls:
     - https://github.com/robjuz/helm-charts/releases/download/unpubd-1.0.0/unpubd-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-21T06:09:28.116395507Z"
+generated: "2026-12-27T22:23:13.767328363Z"
